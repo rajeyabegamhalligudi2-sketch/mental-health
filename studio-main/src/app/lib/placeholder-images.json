@@ -1,0 +1,59 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "hero-wellness",
+      "description": "A serene campus landscape with students relaxing",
+      "imageUrl": "https://picsum.photos/seed/mindcampus-hero/1200/600",
+      "imageHint": "serene campus"
+    },
+    {
+      "id": "resource-meditation",
+      "description": "Mindfulness and meditation illustration",
+      "imageUrl": "https://picsum.photos/seed/meditation-session/600/400",
+      "imageHint": "meditation mindfulness"
+    },
+    {
+      "id": "resource-sleep",
+      "description": "Relaxing sleep hygiene guide cover",
+      "imageUrl": "https://picsum.photos/seed/sleep-wellness/600/400",
+      "imageHint": "sleep wellness"
+    },
+    {
+      "id": "resource-stress",
+      "description": "Stress management workshop",
+      "imageUrl": "https://picsum.photos/seed/stress-relief-hub/600/400",
+      "imageHint": "stress relief"
+    },
+    {
+      "id": "counselor-sarah",
+      "description": "Dr. Sarah Mitchell portrait",
+      "imageUrl": "https://picsum.photos/seed/doctor-sarah/200/200",
+      "imageHint": "professional woman"
+    },
+    {
+      "id": "counselor-mark",
+      "description": "Mark Thompson portrait",
+      "imageUrl": "https://picsum.photos/seed/counselor-mark/200/200",
+      "imageHint": "professional man"
+    },
+    {
+      "id": "counselor-anita",
+      "description": "Dr. Anita Desai portrait",
+      "imageUrl": "https://picsum.photos/seed/doctor-anita/200/200",
+      "imageHint": "professional woman"
+    },
+    {
+      "id": "student-avatar",
+      "description": "Student profile photo",
+      "imageUrl": "https://picsum.photos/seed/student-profile/100/100",
+      "imageHint": "student portrait"
+    },
+    {
+      "id": "ai-avatar",
+      "description": "Mindy AI assistant avatar",
+      "imageUrl": "https://picsum.photos/seed/ai-brain/100/100",
+      "imageHint": "ai robot"
+    }
+  ]
+}

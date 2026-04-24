@@ -1,0 +1,81 @@
+rules_version = '2';
+
+/**
+ * MindCampus Connect - Security Rules
+ * 
+ * Public Read Access: Professionals, Resources, and Forum Posts/Comments are readable by everyone.
+ * Authenticated Access: Chat messages, Appointments, and User Profiles.
+ * Privilege Access: Admins and Moderators.
+ */
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // --- Helper Functions ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid));
+    }
+
+    function isModerator() {
+      return isSignedIn() && exists(/databases/$(database)/documents/roles_moderator/$(request.auth.uid));
+    }
+
+    // --- Collection Rules ---
+
+    match /users/{userId} {
+      allow get, list: if isOwner(userId) || isAdmin();
+      allow create: if isOwner(userId);
+      allow update: if isOwner(userId) && request.resource.data.id == resource.data.id;
+    }
+
+    match /roles_admin/{userId} {
+      allow read, write: if isAdmin();
+    }
+
+    match /roles_moderator/{userId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    match /mentalHealthProfessionals/{professionalId} {
+      allow get, list: if true; // Publicly readable
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /resources/{resourceId} {
+      allow get, list: if true; // Publicly readable
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /users/{studentId}/appointments/{appointmentId} {
+      allow get, list: if isOwner(studentId) || (resource != null && resource.data.professionalId == request.auth.uid);
+      allow create: if isOwner(studentId) && request.resource.data.studentId == studentId;
+      allow update: if (isOwner(studentId) || (resource != null && resource.data.professionalId == request.auth.uid));
+      allow delete: if isOwner(studentId);
+    }
+
+    match /forumPosts/{postId} {
+      allow get, list: if true; // Publicly readable
+      allow create: if isSignedIn() && request.resource.data.authorId == request.auth.uid;
+      allow update, delete: if isSignedIn() && (resource.data.authorId == request.auth.uid || isModerator());
+      
+      match /comments/{commentId} {
+        allow get, list: if true; // Publicly readable
+        allow create: if isSignedIn() && request.resource.data.authorId == request.auth.uid;
+        allow update, delete: if isSignedIn() && (resource.data.authorId == request.auth.uid || isModerator());
+      }
+    }
+
+    match /users/{userId}/chatSessions/{sessionId}/messages/{messageId} {
+      allow get, list, create, delete: if isOwner(userId);
+    }
+  }
+}
